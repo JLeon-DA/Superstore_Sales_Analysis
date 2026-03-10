@@ -2,7 +2,7 @@
 Analyzing retail sales data using SQL and Power BI to generate actionable business insights.
 
 # Dashboard Preview
-![Superstore Dashboard](dashboard/Superstore_Dashboard_Preview.png)
+![Superstore Dashboard](Dashboard/Superstore_Dashboard_Preview.png)
 
 # Project Overview
 This project analyzes sales data using SQL for data analysis and Power BI for visualization. The goal is to identify sales trends, top-performing products, and customer purchasing patterns through exploratory analysis and interactive dashboards.

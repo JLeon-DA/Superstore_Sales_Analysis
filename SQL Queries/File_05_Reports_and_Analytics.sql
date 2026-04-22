@@ -36,11 +36,18 @@ ORDER BY Total_Sales DESC;
 -- ===========================================
 -- Top 10 Products
 -- ===========================================
-SELECT p.Product_Name, SUM(fo.Sales) AS Total_Sales
-FROM Fact_Orders fo
-JOIN Dim_Products p ON fo.Product_Key = p.Product_Key
-GROUP BY p.Product_Name ORDER BY Total_Sales DESC
-LIMIT 10;
+WITH	ps AS (SELECT	p.Product_Name, SUM(fo.Sales) AS Total_Sales
+				FROM	Fact_orders fo
+				INNER JOIN Dim_Products p ON fo.Product_Key = p.Product_Key
+				GROUP BY p.Product_Name),
+
+		pr AS (SELECT	Product_Name, Total_Sales,
+						DENSE_RANK() OVER(ORDER BY Total_Sales DESC) AS Product_Rank
+				FROM	ps)
+
+SELECT	Product_Rank, Product_Name, Total_Sales
+FROM	pr
+WHERE	product_rank BETWEEN 1 AND 10;
 
 -- ===========================================
 -- Running Total by Date
